@@ -24,7 +24,7 @@ const modules = [
         title: 'Hash functions',
         sort_order: 1,
         content:
-          '## What is a hash?\nA **hash function** maps data of any size to a fixed-size output.\n\n- Deterministic: same input, same output\n- **Avalanche effect**: a tiny change flips about half the output bits\n- SHA-256 outputs 256 bits (64 hex characters)\n\n> Blocks store the hash of the previous block, which links the chain.',
+          '## What is a hash?\nA **hash function** maps data of any size to a fixed-size output.\n\n- Deterministic: same input, same output\n- **Avalanche effect**: a tiny change flips about half the output bits\n- SHA-256 outputs 256 bits (64 hex characters)\n\n> Blocks store the hash of the previous block, which links the chain.\n\nTo enlighten you more, watch this\n[video](https://www.youtube.com/watch?v=AZoKElBwKCs)',
       },
     ],
     questions: [
