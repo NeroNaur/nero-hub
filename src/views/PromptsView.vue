@@ -51,9 +51,28 @@ const shown = computed(() => {
     .sort((a, b) => Number(b.pinned) - Number(a.pinned) || String(b.updated_at).localeCompare(String(a.updated_at)))
 })
 
-// ---------- fill-in blanks like [SUBJECT] or [LESSON NUMBER] ----------
-const BLANK = /\[([A-Z][A-Z0-9 _/-]*[A-Z0-9])\]/g
-const blanksOf = (body) => [...new Set([...body.matchAll(BLANK)].map((m) => m[1]))]
+// ---------- fill-in blanks: any [bracketed text] ----------
+// Skips JSON like ["A", "B"] (starts with a quote), empty [] and markdown links [text](url).
+const BLANK = /\[([A-Za-z][^[\]"\n]{0,160})\](?!\()/g
+const isCaps = (t) => t === t.toUpperCase()
+function blanksOf(body) {
+  const seen = new Map()
+  for (const m of body.matchAll(BLANK)) {
+    const key = m[1]
+    if (seen.has(key)) continue
+    // label: the words just before the blank on the same line ("- Rubric: [paste…]" → "Rubric")
+    const before = body.slice(body.lastIndexOf('\n', m.index) + 1, m.index).replace(/^[\s\-*•\d.]+/, '').replace(/[:\s]+$/, '')
+    const short = before.length <= 40 ? before : '…' + before.slice(-40).replace(/^\S*\s/, '')
+    const label = isCaps(key) ? key.charAt(0) + key.slice(1).toLowerCase() : short || key
+    seen.set(key, {
+      key,
+      label,
+      hint: isCaps(key) ? '' : key,
+      multi: /^(paste|attach|describe)/i.test(key),
+    })
+  }
+  return [...seen.values()]
+}
 function segments(body) {
   const out = []
   let last = 0
@@ -84,7 +103,7 @@ async function copy(p, mode) {
   const s = st(p.id)
   if (!mode && blanksOf(p.body).length) return (s.fill = !s.fill)
   let text = p.body
-  if (mode === 'filled') text = p.body.replace(BLANK, (m, name) => s.values[name]?.trim() || m)
+  if (mode === 'filled') text = p.body.replace(BLANK, (m, key) => s.values[key]?.trim() || m)
   await copyText(text)
   s.copied = mode === 'filled' ? 'Copied with your answers' : 'Copied'
   s.fill = false
@@ -206,10 +225,10 @@ const chip = (on) => (on ? 'border-accent bg-accent text-ink' : 'border-line tex
         <label class="block text-xs text-muted">Note (optional)<input v-model="draft.note" placeholder="e.g. paste this first, then the Canvas screenshots" :class="input" class="mt-1" /></label>
         <label class="block text-xs text-muted">
           Prompt
-          <textarea v-model="draft.body" rows="14" spellcheck="false" placeholder="Paste the prompt here. Use blanks like [SUBJECT] or [LESSON NUMBER] to fill in when copying." :class="input" class="mt-1 font-mono text-xs leading-relaxed" />
+          <textarea v-model="draft.body" rows="14" spellcheck="false" placeholder="Paste the prompt here. Anything in [square brackets] becomes a box to fill in when copying, e.g. [SUBJECT] or [paste the rubric]." :class="input" class="mt-1 font-mono text-xs leading-relaxed" />
         </label>
         <p v-if="blanksOf(draft.body).length" class="text-xs text-muted">
-          Blanks you'll fill when copying: <span v-for="b in blanksOf(draft.body)" :key="b" class="mr-1 rounded bg-amber-400/15 px-1.5 py-0.5 font-mono text-amber-200">[{{ b }}]</span>
+          Blanks you'll fill when copying: <span v-for="b in blanksOf(draft.body)" :key="b.key" class="mr-1 inline-block rounded bg-amber-400/15 px-1.5 py-0.5 text-amber-200">{{ b.label }}</span>
         </p>
         <label class="flex items-center gap-2 text-sm"><input v-model="draft.pinned" type="checkbox" /> ⭐ Pin to the top</label>
         <p v-if="draftError" class="text-sm text-red-300">{{ draftError }}</p>
@@ -269,9 +288,10 @@ const chip = (on) => (on ? 'border-accent bg-accent text-ink' : 'border-line tex
           <div v-if="st(p.id).fill" class="mt-3 space-y-2 rounded-lg border border-amber-400/40 bg-amber-400/5 p-3">
             <p class="text-xs text-amber-200">Fill in the blanks (anything left empty stays as it is):</p>
             <div class="grid gap-2 sm:grid-cols-2">
-              <label v-for="b in blanksOf(p.body)" :key="b" class="text-xs text-muted">
-                <span class="font-mono">[{{ b }}]</span>
-                <input v-model="st(p.id).values[b]" :class="input" class="mt-1" @keydown.enter="copy(p, 'filled')" />
+              <label v-for="b in blanksOf(p.body)" :key="b.key" class="text-xs text-muted" :class="b.multi && 'sm:col-span-2'">
+                {{ b.label }}
+                <textarea v-if="b.multi" v-model="st(p.id).values[b.key]" rows="4" :placeholder="b.hint" :class="input" class="mt-1" />
+                <input v-else v-model="st(p.id).values[b.key]" :placeholder="b.hint" :class="input" class="mt-1" @keydown.enter="copy(p, 'filled')" />
               </label>
             </div>
             <div class="flex justify-end gap-2">
