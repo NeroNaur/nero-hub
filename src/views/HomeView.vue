@@ -4,6 +4,7 @@ import { quizScores, fmtDate } from '@/lib/quizzes'
 import { useAsync } from '@/lib/useAsync'
 import { progress } from '@/lib/progress'
 import LoadState from '@/components/LoadState.vue'
+import { user } from '@/lib/auth'
 
 const { data: subjects, loading, error } = useAsync(() => listSubjects())
 const { data: recent } = useAsync(() => listRecentQuizzes(6))
@@ -14,6 +15,13 @@ const mistakes = (slug) => progress.mistakes[slug]?.length || 0
   <section class="mb-10">
     <p class="font-mono text-xs text-accent mb-2">DASHBOARD</p>
     <h1 class="font-display text-4xl font-bold tracking-tight">What are we reviewing today?</h1>
+    <RouterLink
+      v-if="user"
+      to="/prompts"
+      class="mt-4 inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-3 py-1.5 text-sm text-muted hover:border-white/40 hover:text-white"
+    >
+      💬 Your prompts <span class="font-mono text-xs">🔒</span>
+    </RouterLink>
   </section>
 
   <section v-if="recent?.length" class="mb-10">

@@ -22,7 +22,8 @@ const mock = import.meta.env.VITE_MOCK === '1'
           <span class="font-mono text-xs">{{ editMode.on ? 'ON' : 'OFF' }}</span>
         </label>
         <span v-if="!editMode.on" class="hidden sm:inline text-xs text-muted">You're seeing the site like a classmate.</span>
-        <RouterLink to="/admin" class="ml-auto hover:underline" :class="editMode.on ? '' : 'text-muted hover:text-white'">Admin</RouterLink>
+        <RouterLink to="/prompts" class="ml-auto hover:underline" :class="editMode.on ? '' : 'text-muted hover:text-white'">Prompts</RouterLink>
+        <RouterLink to="/admin" class="hover:underline" :class="editMode.on ? '' : 'text-muted hover:text-white'">Admin</RouterLink>
         <button class="hover:underline" :class="editMode.on ? '' : 'text-muted hover:text-white'" @click="signOut">Log out</button>
       </div>
     </div>

@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue'
 import { user, signIn, signOut } from '@/lib/auth'
 import { editMode } from '@/lib/editMode'
-import { listSubjectsAdmin, saveSubject, deleteSubject, subjectFileStats, clearCache, getSubjectFull } from '@/lib/api'
+import { listPrompts, listSubjectsAdmin, saveSubject, deleteSubject, subjectFileStats, clearCache, getSubjectFull } from '@/lib/api'
 import { subjectFile, download, stamp } from '@/lib/backup'
 import { slugify } from '@/lib/importFormat'
 
@@ -99,6 +99,17 @@ async function backup(s) {
 }
 async function backupAll() {
   for (const s of subjects.value.filter((x) => x.id)) await backup(s)
+  try {
+    const slugOf = Object.fromEntries(subjects.value.map((s) => [s.id, s.slug]))
+    const prompts = await listPrompts()
+    if (prompts.length)
+      download(
+        { backup_of: 'prompts', backup_date: new Date().toISOString(), prompts: prompts.map((p) => ({ title: p.title, label: p.label, subject: slugOf[p.subject_id] ?? null, pinned: p.pinned, note: p.note ?? null, body: p.body })) },
+        `nero-hub-prompts-backup-${stamp()}.json`,
+      )
+  } catch {
+    /* prompts table not created yet */
+  }
 }
 
 const input = 'w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm focus:border-white/40 focus:outline-none'
@@ -173,7 +184,7 @@ const input = 'w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm foc
 
       <div class="mt-10 flex flex-wrap items-center gap-4 text-sm">
         <button class="rounded-lg border border-line px-4 py-2 hover:border-white/40" @click="backupAll">⬇ Back up all subjects</button>
-        <span class="text-xs text-muted">One .json file per subject. Keep them somewhere safe (e.g. Google Drive).</span>
+        <span class="text-xs text-muted">One .json file per subject, plus one for your prompts. Keep them somewhere safe (e.g. Google Drive).</span>
         <button class="ml-auto text-muted underline hover:text-white" @click="signOut">Log out</button>
       </div>
 

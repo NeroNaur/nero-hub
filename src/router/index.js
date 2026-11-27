@@ -25,6 +25,7 @@ const routes = [
       { path: 'progress', name: 'progress', component: sub('ProgressTab') },
     ],
   },
+  { path: '/prompts', name: 'prompts', component: () => import('@/views/PromptsView.vue') },
   { path: '/admin', name: 'admin', component: () => import('@/views/AdminView.vue') },
   { path: '/s/:subject/focus', redirect: (to) => `/s/${to.params.subject}` }, // old link
   { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue') },

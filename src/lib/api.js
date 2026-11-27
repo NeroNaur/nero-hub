@@ -403,3 +403,39 @@ export async function saveSubjectSettings(subjectId, settings) {
   if (res.error && /settings/.test(res.error.message)) throw new Error('Run supabase/006_subject_settings.sql first.')
   check(res, 'settings')
 }
+
+// ---------- Personal prompts (owner-only; RLS hides them from everyone else) ----------
+const PROMPT_FIELDS = 'id, title, label, subject_id, body, note, pinned, created_at, updated_at'
+let mockPrompts = [
+  { id: 'p1', title: 'All-subject JSON (lessons + quizzes)', label: 'Lesson JSON', subject_id: null, body: 'You are helping me with [SUBJECT], [TERM].\n\nThe JSON looks like ["A", "B"] and stays as is.', note: 'Newest one.', pinned: true, created_at: '2026-11-20', updated_at: '2026-11-27' },
+  { id: 'p2', title: 'Quiz JSON', label: 'Quiz JSON', subject_id: 's1', body: 'Turn this quiz into JSON.', note: null, pinned: false, created_at: '2026-11-18', updated_at: '2026-11-18' },
+]
+export async function listPrompts() {
+  if (MOCK) return structuredClone(mockPrompts)
+  const res = await supabase.from('prompts').select(PROMPT_FIELDS).order('pinned', { ascending: false }).order('updated_at', { ascending: false })
+  if (res.error && /prompts/.test(res.error.message) && /(does not exist|schema cache)/.test(res.error.message))
+    throw new Error('Run supabase/008_prompts.sql first (SQL Editor tab "08 - prompts").')
+  return unwrap(res)
+}
+export async function savePrompt(p) {
+  const row = {
+    title: p.title.trim(),
+    label: p.label?.trim() || 'General',
+    subject_id: p.subject_id || null,
+    body: p.body,
+    note: p.note?.trim() || null,
+    pinned: Boolean(p.pinned),
+    updated_at: new Date().toISOString(),
+  }
+  if (MOCK) {
+    const saved = { ...row, id: p.id || 'p' + Date.now(), created_at: p.created_at || row.updated_at }
+    mockPrompts = [saved, ...mockPrompts.filter((x) => x.id !== saved.id)]
+    return saved
+  }
+  if (p.id) return check(await supabase.from('prompts').update(row).eq('id', p.id).select(PROMPT_FIELDS).single(), 'prompt')
+  return check(await supabase.from('prompts').insert(row).select(PROMPT_FIELDS).single(), 'prompt')
+}
+export async function deletePrompt(id) {
+  if (MOCK) return void (mockPrompts = mockPrompts.filter((x) => x.id !== id))
+  check(await supabase.from('prompts').delete().eq('id', id), 'prompt')
+}
