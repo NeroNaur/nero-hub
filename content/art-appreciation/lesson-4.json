@@ -1,0 +1,280 @@
+{
+  "subject": "art-appreciation",
+  "modules": [
+    {
+      "slug": "lesson-4-elements-and-principles",
+      "title": "Lesson Four",
+      "summary": "In this topic, you will be introduced to and learn the basic elements and principles of art.",
+      "order": 4,
+      "term": "prelim",
+      "notes": [
+        {
+          "title": "Introduction",
+          "content": "Whether an artist creates two-dimensional or three-dimensional art, works in a traditional medium like painting, or makes art using the latest technology, all artists use the same basic visual building blocks of form (elements) and strategies of visual organization (principles) to achieve visual unity. How are art elements and design principles used to organize and express ideas? In this topic, you will be introduced to and learn the basic elements and principles of art. All of these concepts are integral to formal analysis, which is a method of studying artwork by analyzing and describing it in terms of visual effects."
+        },
+        {
+          "title": "Lecture Notes: The Elements of Art",
+          "content": "As you have learned in the previous lessons, understanding the fundamental concepts of subject, content, and medium are important to create, design, and interpret art. Following this process in itself, however, does not guarantee an awe-inspiring outcome. Using the right blend of art elements and principles can greatly enhance art’s functionality, appearance, and meaning. It is important to note that the arrangement of parts, the overall design, or plan of an artwork must make sense. Whatever the size, or the medium, it should be an orderly arrangement of parts which reflects the plan. Secondly, the artist determines what the center of interest of the artwork will be, and organizes and arranges the elements accordingly. In the visual arts, organization is governed by the different principles of the art that guide the artist in making the art become more beautiful, interesting, and satisfying to the viewer. We often judge art by how effectively the artist used these design fundamentals even before we learn about them.\n\n### THE ELEMENTS OF ART\n\nWhat do you see in the painting? A dining room? Studio? Table? Pictures? Vases? Chances are that what you’ve guessed would be a scene with some combination of these items. But when you examine Pablo Picasso’s [The Studio](https://www.moma.org/collection/works/79164), you actually see nothing but elements of lines, shapes and colors. What then are elements of art?"
+        },
+        {
+          "title": "Lecture Notes: The Principles of Design",
+          "content": "The elements are what the artist uses to create a [composition](https://conceptartempire.com/what-is-composition/). But it is HOW the artist brings these elements together and arranges them that creates the composition. A design is the result of the application of the principles of art/design.\n\n### THE PRINCIPLES OF ART\n\nThe principles are ways in which the elements are organized. They organize the parts of an artwork or design so that it can communicate clearly an artist’s message or intention and thus command attention. This is sometimes referred to as visual impact. Using an analogy, it is the recipe, the way the elements “stick together” to make an image. Another way to think about a principle is that it is a way to express a value judgment about an artwork. When we say this painting has unity we are making a value judgment. These principles include: BALANCE, UNITY (HARMONY), EMPHASIS, MOVEMENT, PROPORTION, RHYTHM, and VARIETY\n\nRead [Principles of Art](http://learn.leighcotnoir.com/artspeak/principles/#harmony) to know each of these principles.\n\nWhen you create an artwork, these principles become very important to it. They serve as the means you need to use or will unknowingly use since they will make your images look nicer and become more visually appealing."
+        },
+        {
+          "title": "Lecture Notes: Visual Analysis of Art",
+          "content": "In any work of art, all of these elements and principles will be present, but some will be obvious than others. To get visual information, to translate what we see into written words, we use an approach which we call formal/visual analysis.\n\n### FORMAL/VISUAL ANALYSIS IN ART\n\nVisual analysis is a close and analytical way of looking at and discussing a work of art. It includes describing the work in terms of the elements, as well as the discussion of how these elements have be organized (the principles). It moves beyond description of the work and its content by linking the elements to the effects they have on the viewer. It is a process that enable us to think about and consider the overall meaning of the artwork.\n\nNOTE: This approach does not use or require research and is based on your point of view (POV). The more informed you are, the deeper your analysis will go- but this depth depends on experience and knowledge, not on research.\n\nTo give an example, take another look at Picasso’s The Studio as shown earlier. First let’s start with the elements. What elements feel like they are visually represented? Most likely, your answer is shape, lines, space, and color. Which principles feel strongly engaged in the painting? It is asymmetrical with considerable contrast created by colors and shapes. These shapes point and pull the viewer’s eye around the work. Here Picasso emphasizes the figure of a painter against the light space of the canvas he is about to work on.\n\nTo enlighten you more how to look at art, watch this\n[video](https://www.youtube.com/watch?v=AZoKElBwKCs)"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "According to the Introduction, what are the basic visual building blocks of form that all artists use?",
+          "choices": [
+            "Elements",
+            "Principles",
+            "Mediums",
+            "Techniques"
+          ],
+          "answer": "Elements",
+          "explanation": "all artists use the same basic visual building blocks of form (elements) and strategies of visual organization (principles) to achieve visual unity."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Strategies of visual organization are called:",
+          "choices": [
+            "Principles",
+            "Elements",
+            "Subjects",
+            "Content"
+          ],
+          "answer": "Principles",
+          "explanation": "all artists use the same basic visual building blocks of form (elements) and strategies of visual organization (principles) to achieve visual unity."
+        },
+        {
+          "type": "identification",
+          "prompt": "A method of studying artwork by analyzing and describing it in terms of visual effects.",
+          "answer": [
+            "formal analysis",
+            "formal/visual analysis",
+            "visual analysis"
+          ],
+          "explanation": "All of these concepts are integral to formal analysis, which is a method of studying artwork by analyzing and describing it in terms of visual effects."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Understanding subject, content, and medium by itself guarantees an awe-inspiring outcome.",
+          "answer": false,
+          "explanation": "Following this process in itself, however, does not guarantee an awe-inspiring outcome."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Using the right blend of art elements and principles can greatly enhance art’s:",
+          "choices": [
+            "Functionality, appearance, and meaning",
+            "Price, size, and medium",
+            "Subject, title, and medium",
+            "Speed, cost, and popularity"
+          ],
+          "answer": "Functionality, appearance, and meaning",
+          "explanation": "Using the right blend of art elements and principles can greatly enhance art’s functionality, appearance, and meaning."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In the visual arts, organization is governed by the different principles of art.",
+          "answer": true,
+          "explanation": "In the visual arts, organization is governed by the different principles of the art that guide the artist in making the art become more beautiful, interesting, and satisfying to the viewer."
+        },
+        {
+          "type": "mcq",
+          "prompt": "When you examine Pablo Picasso’s The Studio, you actually see nothing but elements of:",
+          "choices": [
+            "Lines, shapes and colors",
+            "A dining room and a table",
+            "Pictures and vases",
+            "Light and shadow only"
+          ],
+          "answer": "Lines, shapes and colors",
+          "explanation": "But when you examine Pablo Picasso’s The Studio, you actually see nothing but elements of lines, shapes and colors."
+        },
+        {
+          "type": "mcq",
+          "prompt": "According to the lesson, what creates the composition?",
+          "choices": [
+            "How the artist brings the elements together and arranges them",
+            "The medium the artist chooses",
+            "The title of the artwork",
+            "The size of the canvas"
+          ],
+          "answer": "How the artist brings the elements together and arranges them",
+          "explanation": "But it is HOW the artist brings these elements together and arranges them that creates the composition."
+        },
+        {
+          "type": "identification",
+          "prompt": "A ______ is the result of the application of the principles of art/design.",
+          "answer": [
+            "design"
+          ],
+          "explanation": "A design is the result of the application of the principles of art/design."
+        },
+        {
+          "type": "mcq",
+          "prompt": "The principles of art are:",
+          "choices": [
+            "Ways in which the elements are organized",
+            "The materials an artist uses",
+            "The message of the artwork",
+            "The objects depicted in the artwork"
+          ],
+          "answer": "Ways in which the elements are organized",
+          "explanation": "The principles are ways in which the elements are organized."
+        },
+        {
+          "type": "identification",
+          "prompt": "When principles organize an artwork so it communicates clearly and commands attention, this is sometimes referred to as ______.",
+          "answer": [
+            "visual impact"
+          ],
+          "explanation": "This is sometimes referred to as visual impact."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Using an analogy, the principles of art are compared to a:",
+          "choices": [
+            "Recipe",
+            "Blueprint",
+            "Map",
+            "Puzzle"
+          ],
+          "answer": "Recipe",
+          "explanation": "Using an analogy, it is the recipe, the way the elements “stick together” to make an image."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Saying “this painting has unity” is making a value judgment.",
+          "answer": true,
+          "explanation": "When we say this painting has unity we are making a value judgment."
+        },
+        {
+          "type": "enumeration",
+          "prompt": "Give the principles of art listed in the lesson.",
+          "answer": [
+            [
+              "Balance"
+            ],
+            [
+              "Unity",
+              "Harmony",
+              "Unity (Harmony)"
+            ],
+            [
+              "Emphasis"
+            ],
+            [
+              "Movement"
+            ],
+            [
+              "Proportion"
+            ],
+            [
+              "Rhythm"
+            ],
+            [
+              "Variety"
+            ]
+          ],
+          "explanation": "These principles include: BALANCE, UNITY (HARMONY), EMPHASIS, MOVEMENT, PROPORTION, RHYTHM, and VARIETY"
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which principle is also referred to as Harmony?",
+          "choices": [
+            "Unity",
+            "Balance",
+            "Rhythm",
+            "Variety"
+          ],
+          "answer": "Unity",
+          "explanation": "These principles include: BALANCE, UNITY (HARMONY), EMPHASIS, MOVEMENT, PROPORTION, RHYTHM, and VARIETY"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In any work of art, all of the elements and principles will be present, but some will be more obvious than others.",
+          "answer": true,
+          "explanation": "In any work of art, all of these elements and principles will be present, but some will be obvious than others."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What approach is used to get visual information and translate what we see into written words?",
+          "choices": [
+            "Formal/visual analysis",
+            "Historical research",
+            "Contextual analysis",
+            "Iconography"
+          ],
+          "answer": "Formal/visual analysis",
+          "explanation": "To get visual information, to translate what we see into written words, we use an approach which we call formal/visual analysis."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Visual analysis moves beyond description of the work and its content by:",
+          "choices": [
+            "Linking the elements to the effects they have on the viewer",
+            "Researching the artist’s biography",
+            "Identifying the medium used",
+            "Reading the artwork’s title"
+          ],
+          "answer": "Linking the elements to the effects they have on the viewer",
+          "explanation": "It moves beyond description of the work and its content by linking the elements to the effects they have on the viewer."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Formal/visual analysis requires research.",
+          "answer": false,
+          "explanation": "NOTE: This approach does not use or require research and is based on your point of view (POV)."
+        },
+        {
+          "type": "mcq",
+          "prompt": "According to the note, the depth of a visual analysis depends on:",
+          "choices": [
+            "Experience and knowledge",
+            "Research",
+            "The size of the artwork",
+            "The medium"
+          ],
+          "answer": "Experience and knowledge",
+          "explanation": "The more informed you are, the deeper your analysis will go- but this depth depends on experience and knowledge, not on research."
+        },
+        {
+          "type": "mcq",
+          "prompt": "In the analysis of Picasso’s The Studio, which elements feel visually represented?",
+          "choices": [
+            "Shape, lines, space, and color",
+            "Texture, value, and form only",
+            "Sound and time",
+            "Light and perspective only"
+          ],
+          "answer": "Shape, lines, space, and color",
+          "explanation": "Most likely, your answer is shape, lines, space, and color."
+        },
+        {
+          "type": "mcq",
+          "prompt": "In Picasso’s The Studio, what does Picasso emphasize?",
+          "choices": [
+            "The figure of a painter against the light space of the canvas",
+            "A bowl of fruit on a table",
+            "A landscape outside the window",
+            "A portrait of a woman"
+          ],
+          "answer": "The figure of a painter against the light space of the canvas",
+          "explanation": "Here Picasso emphasizes the figure of a painter against the light space of the canvas he is about to work on."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Picasso’s The Studio is described as symmetrical.",
+          "answer": false,
+          "explanation": "It is asymmetrical with considerable contrast created by colors and shapes."
+        }
+      ]
+    }
+  ]
+}
