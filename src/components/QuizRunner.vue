@@ -3,6 +3,7 @@ import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { grade, isAnswered, formatAnswer } from '@/lib/grade'
 import { recordAnswer, recordAttempt, overrideAnswer } from '@/lib/progress'
 import QuestionCard from './QuestionCard.vue'
+import AnswerExplain from './AnswerExplain.vue'
 import { soundOn, playResult } from '@/lib/sound'
 
 const props = defineProps({
@@ -214,6 +215,7 @@ onBeforeUnmount(() => {
             <span class="text-muted ml-3">Answer: </span><span class="font-semibold">{{ formatAnswer(x) }}</span>
           </template>
         </p>
+        <AnswerExplain v-if="!results[x.id]?.correct" :q="x" compact />
         <button
           v-if="!results[x.id]?.correct && ['identification', 'enumeration'].includes(x.type)"
           class="mt-2 text-xs font-mono text-muted underline hover:text-white"

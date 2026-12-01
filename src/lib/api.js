@@ -44,7 +44,9 @@ export async function getSubjectFull(slug, { fresh = false } = {}) {
     const QUIZ = `, quizzes(${QUIZ_FIELDS})`
     const QUIZ_NO_KIND = `, quizzes(${QUIZ_FIELDS.replace(' kind,', '')})`
     // Newest first; each step drops one feature whose SQL file may not have been run yet.
+    const W = (x) => x.replaceAll('answer, explanation,', 'answer, explanation, why,')
     const variants = [
+      { sel: W(`${head}, modules(${MODULE_FIELDS}${MAT}), flashcard_sets(${SET_FIELDS})${QUIZ}`), flags: { hasWhy: true } },
       { sel: `${head}, modules(${MODULE_FIELDS}${MAT}), flashcard_sets(${SET_FIELDS})${QUIZ}`, flags: {} },
       { sel: `${head}, modules(${MODULE_FIELDS}${MAT}), flashcard_sets(${SET_FIELDS})${QUIZ_NO_KIND}`, flags: { needsKinds: true } },
       { sel: `${head}, modules(${MODULE_FIELDS}${MAT}), flashcard_sets(${SET_FIELDS})`, flags: { needsQuizzes: true } },
@@ -109,9 +111,19 @@ export function clearCache(slug) {
 }
 
 // ---------- Admin writes (RLS: only the owner account can do these) ----------
+// "why" explanations come from 009; leave the field out when empty so older databases still work
+const noEmptyWhy = (q) => {
+  if (q && 'why' in q && !q.why) {
+    const { why, ...rest } = q
+    return rest
+  }
+  return q
+}
 function check(res, what) {
   if (res.error) {
     const msg = res.error.message || String(res.error)
+    if (/\bwhy\b/.test(msg) && /(column|schema cache)/.test(msg))
+      throw new Error('The "Why" explanations need supabase/009_why_explanations.sql. Run it in the SQL Editor first.')
     if (/flashcards/.test(msg) && /(does not exist|schema cache)/.test(msg))
       throw new Error('Flashcards table missing — run supabase/003_terms_flashcard_sets.sql first.')
     if (/row-level security|permission denied/i.test(msg))
@@ -154,7 +166,7 @@ export async function importModule(subjectId, mod, { replace = true } = {}) {
   const withId = (arr, extra = () => ({})) => arr.map((x, i) => ({ ...x, ...extra(x, i), module_id: id }))
   if (mod.notes.length)
     check(await supabase.from('reviews').insert(withId(mod.notes, (_, i) => ({ sort_order: i + 1 }))), 'notes')
-  if (mod.questions.length) check(await supabase.from('questions').insert(withId(mod.questions)), 'questions')
+  if (mod.questions.length) check(await supabase.from('questions').insert(withId(mod.questions.map(noEmptyWhy))), 'questions')
   return id
 }
 
@@ -197,7 +209,7 @@ export async function getModuleAdmin(id) {
   const m = check(
     await supabase
       .from('modules')
-      .select('id, slug, title, summary, term, sort_order, reviews(id, title, content, sort_order), questions(id, type, prompt, choices, answer, explanation, created_at)')
+      .select('id, slug, title, summary, term, sort_order, reviews(id, title, content, sort_order), questions(id, type, prompt, choices, answer, explanation, why, created_at)')
       .eq('id', id)
       .single(),
     'module',
@@ -209,10 +221,30 @@ export async function getModuleAdmin(id) {
 }
 
 export async function updateRow(table, id, patch) {
-  return check(await supabase.from(table).update(patch).eq('id', id).select().single(), table)
+  let res = await supabase.from(table).update(patch).eq('id', id).select().single()
+  // before 009 the column doesn't exist: an empty "why" is simply dropped
+  if (res.error && 'why' in patch && !patch.why && /\bwhy\b/.test(res.error.message))
+    res = await supabase.from(table).update(noEmptyWhy(patch)).eq('id', id).select().single()
+  return check(res, table)
 }
 export async function insertRow(table, row) {
-  return check(await supabase.from(table).insert(row).select().single(), table)
+  return check(await supabase.from(table).insert(noEmptyWhy(row)).select().single(), table)
+}
+
+// Adds "why" explanations to questions that already exist (lessons + quizzes), matched by
+// question text + answer, so nothing is re-imported and progress/IDs stay the same.
+export async function applyWhy(updates) {
+  if (MOCK) return updates.length
+  let done = 0
+  for (let i = 0; i < updates.length; i += 10) {
+    await Promise.all(
+      updates.slice(i, i + 10).map(async (u) => {
+        check(await supabase.from(u.table).update({ why: u.why }).eq('id', u.id), 'why')
+        done++
+      }),
+    )
+  }
+  return done
 }
 export async function deleteRow(table, id) {
   check(await supabase.from(table).delete().eq('id', id), table)
@@ -389,7 +421,7 @@ export async function importQuiz(qz) {
   const id = await saveQuizMeta(qz)
   if (qz.questions.length)
     check(
-      await supabase.from('quiz_questions').insert(qz.questions.map((q, i) => ({ ...q, quiz_id: id, sort_order: i + 1 }))),
+      await supabase.from('quiz_questions').insert(qz.questions.map((q, i) => ({ ...noEmptyWhy(q), quiz_id: id, sort_order: i + 1 }))),
       'quiz questions',
     )
   return id

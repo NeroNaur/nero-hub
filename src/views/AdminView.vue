@@ -5,6 +5,7 @@ import { editMode } from '@/lib/editMode'
 import { listPrompts, listSubjectsAdmin, saveSubject, deleteSubject, subjectFileStats, clearCache, getSubjectFull } from '@/lib/api'
 import { subjectFile, download, stamp } from '@/lib/backup'
 import { slugify } from '@/lib/importFormat'
+import WhyImport from '@/components/WhyImport.vue'
 
 const mock = import.meta.env.VITE_MOCK === '1'
 
@@ -29,6 +30,10 @@ async function login() {
 const subjects = ref([])
 const error = ref('')
 const flash = ref('')
+function whyDone(m) {
+  flash.value = m
+  setTimeout(() => (flash.value = ''), 3000)
+}
 async function load() {
   try {
     subjects.value = (await listSubjectsAdmin()).map((s) => ({ ...s, _dirty: false }))
@@ -181,6 +186,8 @@ const input = 'w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm foc
       <button class="mt-3 w-full rounded-xl border-2 border-dashed border-line py-4 font-semibold text-muted hover:border-white/40 hover:text-white" @click="addSubject">
         + Add subject
       </button>
+
+      <WhyImport @done="whyDone" @error="(m) => (error = m)" />
 
       <div class="mt-10 flex flex-wrap items-center gap-4 text-sm">
         <button class="rounded-lg border border-line px-4 py-2 hover:border-white/40" @click="backupAll">⬇ Back up all subjects</button>

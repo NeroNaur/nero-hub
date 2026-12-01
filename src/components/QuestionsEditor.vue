@@ -21,7 +21,7 @@ function add(type) {
   props.ordered ? items.value.push(item) : items.value.unshift(item)
 }
 function onType(q) {
-  const keep = { prompt: q.form.prompt, explanation: q.form.explanation }
+  const keep = { prompt: q.form.prompt, explanation: q.form.explanation, why: q.form.why }
   q.form = { ...toForm({ type: q.form.type, answer: q.form.type === 'true_false' ? true : '' }), ...keep }
   q._dirty = true
 }
@@ -117,7 +117,8 @@ const btn = 'rounded-lg px-3 py-1.5 text-xs font-semibold'
         <textarea v-model="q.form.answerText" rows="4" :class="input" class="mt-1 font-mono" placeholder="Visual Arts | Visual&#10;Applied Art | Applied" />
       </label>
 
-      <input v-model="q.form.explanation" placeholder="Explanation (optional)" :class="input" />
+      <textarea v-model="q.form.why" rows="3" placeholder="Why (optional): explain the answer in plain words, using only what's in the notes" :class="input" @input="q._dirty = true" />
+      <input v-model="q.form.explanation" placeholder="From your notes (optional): a verbatim quote" :class="input" />
       <p v-if="q._err" class="text-xs text-red-300">{{ q._err }}</p>
       <button :class="btn" class="bg-accent text-ink disabled:opacity-40" :disabled="!q._dirty" @click="save(q, i)">Save</button>
     </div>

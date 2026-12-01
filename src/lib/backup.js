@@ -1,5 +1,5 @@
 // Backups in the SAME format the import boxes read, so a backup can be re-imported.
-const q = (x) => ({ type: x.type, prompt: x.prompt, choices: x.type === 'mcq' ? x.choices : undefined, answer: x.answer, explanation: x.explanation ?? null })
+const q = (x) => ({ type: x.type, prompt: x.prompt, choices: x.type === 'mcq' ? x.choices : undefined, answer: x.answer, explanation: x.explanation ?? null, ...(x.why ? { why: x.why } : {}) })
 
 export function lessonFile(subject, m) {
   return {

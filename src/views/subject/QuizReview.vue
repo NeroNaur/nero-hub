@@ -1,4 +1,5 @@
 <script setup>
+import AnswerExplain from '@/components/AnswerExplain.vue'
 import { inject, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { formatAnswer } from '@/lib/grade'
@@ -45,7 +46,7 @@ const alts = (x) => (Array.isArray(x) ? x : [x])
           <span class="text-green-300">Answer:</span> <span class="font-semibold">{{ formatAnswer(q) }}</span>
           <span v-if="q.type === 'identification' && alts(q.answer).length > 1" class="block text-xs text-muted">Also accepted: {{ alts(q.answer).slice(1).join(', ') }}</span>
         </p>
-        <p v-if="q.explanation" class="mt-2 text-sm text-white/70">{{ q.explanation }}</p>
+        <AnswerExplain :q="q" compact />
       </li>
     </ol>
   </div>

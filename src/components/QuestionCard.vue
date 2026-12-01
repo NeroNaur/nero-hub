@@ -1,4 +1,5 @@
 <script setup>
+import AnswerExplain from './AnswerExplain.vue'
 import { computed } from 'vue'
 import { formatAnswer } from '@/lib/grade'
 
@@ -108,7 +109,7 @@ function onEnter(e) {
       <p v-if="!result.correct || q.type !== 'mcq'" class="text-sm mt-1">
         {{ result.correct ? 'Answer:' : 'The correct answer is' }} <span class="font-semibold">{{ formatAnswer(q) }}</span>
       </p>
-      <p v-if="q.explanation" class="text-sm text-white/70 mt-2">{{ q.explanation }}</p>
+      <AnswerExplain :q="q" />
       <button v-if="canOverride" type="button" class="mt-3 text-xs font-mono text-muted underline hover:text-white" @click="emit('override')">
         I was right — count it
       </button>

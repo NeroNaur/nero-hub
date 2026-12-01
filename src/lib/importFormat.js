@@ -67,6 +67,7 @@ export function checkQuestion(q, at, errors) {
     choices: q.type === 'mcq' ? q.choices : null,
     answer: q.answer,
     explanation: q.explanation || null,
+    why: typeof q.why === 'string' && q.why.trim() ? q.why.trim() : null,
   }
 }
 

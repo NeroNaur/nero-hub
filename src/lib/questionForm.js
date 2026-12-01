@@ -3,7 +3,7 @@ const alts = (x) => (Array.isArray(x) ? x : [x])
 const lines = (t) => String(t || '').split('\n').map((s) => s.trim()).filter(Boolean)
 
 export function toForm(q) {
-  const f = { type: q.type, prompt: q.prompt || '', explanation: q.explanation || '', choicesText: '', answerText: '', answerBool: true }
+  const f = { type: q.type, prompt: q.prompt || '', explanation: q.explanation || '', why: q.why || '', choicesText: '', answerText: '', answerBool: true }
   if (q.type === 'mcq') {
     f.choicesText = (q.choices || []).join('\n')
     f.answerText = q.answer ?? ''
@@ -15,7 +15,7 @@ export function toForm(q) {
 
 export function fromForm(f) {
   const errors = []
-  const q = { type: f.type, prompt: f.prompt.trim(), explanation: f.explanation.trim() || null, choices: null }
+  const q = { type: f.type, prompt: f.prompt.trim(), explanation: f.explanation.trim() || null, why: (f.why || '').trim() || null, choices: null }
   if (!q.prompt) errors.push('Prompt is empty.')
   if (f.type === 'mcq') {
     q.choices = lines(f.choicesText)

@@ -1,4 +1,5 @@
 <script setup>
+import AnswerExplain from '@/components/AnswerExplain.vue'
 import { inject, computed, ref } from 'vue'
 import { progress } from '@/lib/progress'
 import { shuffle, formatAnswer } from '@/lib/grade'
@@ -55,7 +56,7 @@ function clearAll() {
         <details class="mt-2 text-sm">
           <summary class="cursor-pointer text-muted hover:text-white">Show answer</summary>
           <p class="mt-1 font-semibold">{{ formatAnswer(q) }}</p>
-          <p v-if="q.explanation" class="text-white/70 mt-1">{{ q.explanation }}</p>
+          <AnswerExplain :q="q" compact />
         </details>
       </li>
     </ul>

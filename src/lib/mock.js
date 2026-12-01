@@ -28,7 +28,7 @@ const modules = [
       },
     ],
     questions: [
-      { id: 'q1', type: 'mcq', prompt: 'How many bits does SHA-256 output?', choices: ['128', '160', '256', '512'], answer: '256', explanation: 'The number in the name is the output size in bits.' },
+      { id: 'q1', type: 'mcq', prompt: 'How many bits does SHA-256 output?', choices: ['128', '160', '256', '512'], answer: '256', explanation: 'The number in the name is the output size in bits.', why: 'SHA-256 always gives a 256-bit output, whatever the input size: the 256 in the name is that size. 128 and 160 are the sizes of other, older hash functions, and 512 is a different SHA version.' },
       { id: 'q2', type: 'true_false', prompt: 'A hash function always produces the same output for the same input.', answer: true, explanation: 'This property is called determinism.' },
       { id: 'q3', type: 'identification', prompt: 'A tiny change in input drastically changes the hash. What is this property called?', answer: ['avalanche effect', 'avalanche'], explanation: null },
       { id: 'q4', type: 'enumeration', prompt: 'Give the three security properties of cryptographic hash functions.', answer: [['pre-image resistance', 'preimage resistance'], ['second pre-image resistance', 'second preimage resistance'], 'collision resistance'], explanation: null },
