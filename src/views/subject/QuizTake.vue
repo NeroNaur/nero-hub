@@ -24,7 +24,7 @@ const back = computed(() => ({ name: k.value.tab, params: { subject: s.value.slu
       :key="running.key"
       :subject="s"
       :questions="quiz.questions"
-      mode="deferred"
+      :mode="quiz.kind === 'mock_quiz' ? 'instant' : 'deferred'"
       :kind="k.runner"
       :quiz-id="quiz.id"
       :term="quiz.term"

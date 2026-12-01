@@ -56,7 +56,7 @@ function start() {
       :key="running.key"
       :subject="s"
       :questions="running.questions"
-      :mode="mode === 'quiz' ? 'deferred' : 'instant'"
+      :mode="'instant'"
       :kind="mode"
       @restart="start"
       @exit="running = null"
@@ -76,7 +76,7 @@ function start() {
         <button
           v-for="opt in [
             { k: 'practice', t: 'Practice', d: 'Untimed · feedback after every question' },
-            { k: 'quiz', t: 'Random mock quiz', d: 'Random set from the lessons · scored at the end' },
+            { k: 'quiz', t: 'Random mock quiz', d: 'Random set from the lessons · each answer checked right away' },
           ]"
           :key="opt.k"
           class="rounded-xl border p-4 text-left transition"

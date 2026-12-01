@@ -23,6 +23,8 @@ const results = reactive({})
 const finished = ref(false)
 const startedAt = ref(Date.now())
 const attempt = ref(null)
+const round = ref(1) // 1 = first try; 2+ = retaking the ones you got wrong (not saved as a new score)
+const firstTry = ref(null)
 const now = ref(Date.now())
 let timer
 
@@ -80,6 +82,9 @@ function finish(force = false) {
   }
   finished.value = true
   clearInterval(timer)
+  window.scrollTo({ top: 0 })
+  if (round.value > 1) return // retake rounds don't count as a new score in Progress
+  firstTry.value = { score: score.value, total: list.value.length }
   attempt.value = recordAttempt({
     subject: props.subject.slug,
     kind: props.kind,
@@ -91,7 +96,6 @@ function finish(force = false) {
     duration: Math.round((Date.now() - startedAt.value) / 1000),
     byModule: byModule.value,
   })
-  window.scrollTo({ top: 0 })
 }
 
 function override(x) {
@@ -100,7 +104,8 @@ function override(x) {
   r.correct = true
   r.overridden = true
   overrideAnswer(props.subject.slug, x.id)
-  if (attempt.value) {
+  if (attempt.value && round.value === 1) {
+    firstTry.value.score = score.value
     attempt.value.score = score.value
     attempt.value.byModule = byModule.value
   }
@@ -114,6 +119,7 @@ function retryWrong() {
   index.value = 0
   finished.value = false
   attempt.value = null
+  round.value++
   startedAt.value = Date.now()
 }
 
@@ -157,17 +163,23 @@ onBeforeUnmount(() => {
   <!-- ===== Results ===== -->
   <div v-if="finished" class="space-y-6">
     <div class="rounded-2xl border border-line bg-panel p-6 sm:p-8 text-center">
-      <p class="font-mono text-xs text-muted uppercase">{{ kindLabel[kind] || kind }} result</p>
+      <p class="font-mono text-xs text-muted uppercase">
+        {{ kindLabel[kind] || kind }} {{ round > 1 ? `· retake ${round - 1}` : 'result' }}
+      </p>
       <p class="font-display text-6xl font-bold mt-2" :style="{ color: subject.color }">
         {{ Math.round((score / list.length) * 100) }}%
       </p>
       <p class="text-muted mt-1">{{ score }} / {{ list.length }} correct</p>
+      <p v-if="round > 1 && firstTry" class="mt-1 font-mono text-xs text-muted">
+        First try: {{ firstTry.score }}/{{ firstTry.total }} (that's the score saved in Progress)
+      </p>
+      <p v-if="round > 1 && !wrong.length" class="mt-2 text-sm text-green-300">You got all of them right this time.</p>
       <div class="mt-6 flex flex-wrap justify-center gap-2">
         <button v-if="wrong.length" class="rounded-lg border border-line px-4 py-2 text-sm hover:border-white/40" @click="retryWrong">
-          Retry {{ wrong.length }} wrong
+          Retake the {{ wrong.length }} I got wrong
         </button>
         <button class="rounded-lg px-4 py-2 text-sm font-semibold text-ink" :style="{ background: subject.color }" @click="emit('restart')">
-          New set
+          {{ round > 1 ? 'Start over' : 'New set' }}
         </button>
       </div>
     </div>
@@ -218,6 +230,7 @@ onBeforeUnmount(() => {
           :style="{ width: ((mode === 'instant' ? index + (revealed ? 1 : 0) : answeredCount) / list.length) * 100 + '%', background: subject.color }"
         />
       </div>
+      <span v-if="round > 1" class="rounded bg-white/5 px-2 py-0.5 font-mono text-xs text-muted">Retake {{ round - 1 }}</span>
       <span class="font-mono text-xs text-muted">{{ index + 1 }}/{{ list.length }}</span>
       <span
         v-if="remaining !== null"

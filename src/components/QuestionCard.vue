@@ -100,13 +100,13 @@ function onEnter(e) {
       :class="result.correct ? 'border-green-500/40 bg-green-500/10' : 'border-red-500/40 bg-red-500/10'"
     >
       <p class="font-semibold" :class="result.correct ? 'text-green-300' : 'text-red-300'">
-        {{ result.correct ? (result.overridden ? 'Marked correct' : 'Correct') : 'Not quite' }}
+        {{ result.correct ? (result.overridden ? '✓ Marked correct' : '✓ Correct') : '✗ Wrong' }}
         <span v-if="q.type === 'enumeration' && !result.correct" class="font-mono text-xs">
           ({{ result.partial }}/{{ result.of }})
         </span>
       </p>
       <p v-if="!result.correct || q.type !== 'mcq'" class="text-sm mt-1">
-        Answer: <span class="font-semibold">{{ formatAnswer(q) }}</span>
+        {{ result.correct ? 'Answer:' : 'The correct answer is' }} <span class="font-semibold">{{ formatAnswer(q) }}</span>
       </p>
       <p v-if="q.explanation" class="text-sm text-white/70 mt-2">{{ q.explanation }}</p>
       <button v-if="canOverride" type="button" class="mt-3 text-xs font-mono text-muted underline hover:text-white" @click="emit('override')">
