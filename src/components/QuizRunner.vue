@@ -3,6 +3,7 @@ import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { grade, isAnswered, formatAnswer } from '@/lib/grade'
 import { recordAnswer, recordAttempt, overrideAnswer } from '@/lib/progress'
 import QuestionCard from './QuestionCard.vue'
+import { soundOn, playResult } from '@/lib/sound'
 
 const props = defineProps({
   subject: Object,
@@ -53,6 +54,7 @@ function check() {
   if (!q.value || results[q.value.id]) return
   const r = grade(q.value, responses[q.value.id])
   results[q.value.id] = r
+  playResult(r.correct)
   recordAnswer(props.subject.slug, q.value.id, r.correct, { fromReview: props.kind === 'review' })
 }
 
@@ -230,6 +232,13 @@ onBeforeUnmount(() => {
           :style="{ width: ((mode === 'instant' ? index + (revealed ? 1 : 0) : answeredCount) / list.length) * 100 + '%', background: subject.color }"
         />
       </div>
+      <button
+        v-if="mode === 'instant'"
+        class="font-mono text-sm leading-none opacity-70 hover:opacity-100"
+        :title="soundOn ? 'Sound on (click to mute)' : 'Sound off (click to unmute)'"
+        :aria-label="soundOn ? 'Mute sounds' : 'Unmute sounds'"
+        @click="soundOn = !soundOn; $event.currentTarget.blur()"
+      >{{ soundOn ? '🔊' : '🔇' }}</button>
       <span v-if="round > 1" class="rounded bg-white/5 px-2 py-0.5 font-mono text-xs text-muted">Retake {{ round - 1 }}</span>
       <span class="font-mono text-xs text-muted">{{ index + 1 }}/{{ list.length }}</span>
       <span
